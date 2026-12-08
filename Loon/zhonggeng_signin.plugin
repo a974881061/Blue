@@ -1,0 +1,17 @@
+#!name=中庚漫游城签到
+#!desc=微信小程序「中庚漫游城」每日自动签到领积分。Token 自动抓取，支持多账号，在 BoxJS 里切换抓取槽位。
+#!author=辣堡
+#!homepage=https://github.com/a974881061/Blue
+
+[Script]
+# Token 抓取：拦截 shmyc.cjtzn.com 任意业务请求，从 token 请求头取 JWT 写入 BoxJS「抓取槽位」选定的账号
+http-request ^https?:\/\/shmyc\.cjtzn\.com\/api\/ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/zhonggeng_gettoken.js, tag=中庚漫游城Token抓取, requires-body=true, timeout=10, enabled=true
+
+# 每日签到（每天 09:10）
+cron "10 9 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/zhonggeng_signin.js, tag=中庚漫游城签到, enabled=true, timeout=120
+
+[Rule]
+DOMAIN-SUFFIX,cjtzn.com,DIRECT
+
+[MITM]
+hostname = shmyc.cjtzn.com
