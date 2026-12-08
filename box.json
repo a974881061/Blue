@@ -535,6 +535,73 @@
         "<li>userToken 通常数周到数月有效，过期后重新打开 App 抓一次即可</li>",
         "</ol>"
       ]
+    },
+    {
+      "id": "zhonggeng-signin",
+      "name": "中庚漫游城签到（多账号）",
+      "keys": [
+        "ZG_CAPTURE_SLOT",
+        "ZG_TOKEN_1",
+        "ZG_TOKEN_2",
+        "ZG_TOKEN_3"
+      ],
+      "settings": [
+        {
+          "id": "ZG_CAPTURE_SLOT",
+          "name": "抓取槽位（账号）",
+          "val": "1",
+          "type": "select",
+          "items": ["1", "2", "3"],
+          "desc": "选择把即将抓取的 Token 写入哪个账号槽位。抓取账号2/3前先在这里切换，再打开中庚漫游城小程序。"
+        },
+        {
+          "id": "ZG_TOKEN_1",
+          "name": "账号1 Token（自动抓取）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 2,
+          "desc": "由 GetToken 脚本自动抓取的 JWT（token 请求头）。打开中庚漫游城小程序后自动写入，无需手动填写。"
+        },
+        {
+          "id": "ZG_TOKEN_2",
+          "name": "账号2 Token（自动抓取）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 2,
+          "desc": "先把上方「抓取槽位」切到 2，再打开中庚漫游城小程序自动抓取写入。"
+        },
+        {
+          "id": "ZG_TOKEN_3",
+          "name": "账号3 Token（自动抓取）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 2,
+          "desc": "先把上方「抓取槽位」切到 3，再打开中庚漫游城小程序自动抓取写入。"
+        }
+      ],
+      "author": "@辣堡",
+      "repo": "https://github.com/a974881061",
+      "script": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/zhonggeng_signin.js",
+      "descs_html": [
+        "<h4>一键安装（推荐）</h4>",
+        "<p>Loon 插件页签 → 点击右上角 + → 粘贴以下链接：</p>",
+        "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/zhonggeng_signin.plugin</pre>",
+        "<h4>多账号使用说明</h4>",
+        "<ol>",
+        "<li><b>账号1</b>：默认槽位，打开中庚漫游城小程序自动抓取 Token</li>",
+        "<li><b>账号2/3</b>：先在本页把「抓取槽位」切到对应账号，再打开小程序自动抓取</li>",
+        "<li>切换回账号1只需把「抓取槽位」改回 1</li>",
+        "</ol>",
+        "<h4>激活 Token</h4>",
+        "<ol>",
+        "<li>安装插件后打开微信小程序「中庚漫游城」，进入我的/签到页触发 Token 抓取</li>",
+        "<li>收到「账号1 Token 已更新」通知后即可等待每日 9:10 自动签到</li>",
+        "<li>token 有效期约 7 天，过期后通知会提示，重新打开小程序抓一次即可</li>",
+        "</ol>"
+      ]
     }
   ]
 }
