@@ -1,0 +1,20 @@
+#!name=星星充电签到与任务
+#!desc=星星充电微信小程序每日签到与任务（签到、积分、任务领取、充电奖励），打开小程序自动抓取 CK，每天 08:50 自动执行。脚本源：github.com/ZenMoFeiShi/Qx
+#!author=辣堡
+#!homepage=https://github.com/a974881061/Blue
+#!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg
+
+[Script]
+# Token 无感抓取：拦截 gateway.*.com/apph5/ 请求，从 Authorization 头提取 CK
+http-request ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.* script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/xxcd_signin.js, tag=星星充电Token抓取, requires-body=false, timeout=10, enabled=true
+
+# 每日签到与任务（每天 08:50）
+cron "50 8 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/xxcd_signin.js, tag=星星充电签到与任务, enabled=true, timeout=120
+
+[Rule]
+# 强制直连：保证签到请求与小程序登录同一网络出口
+DOMAIN,gateway.starcharge.com,DIRECT
+DOMAIN,gateway.sccncdn.com,DIRECT
+
+[MITM]
+hostname = gateway.starcharge.com, gateway.sccncdn.com
