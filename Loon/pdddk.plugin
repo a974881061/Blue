@@ -1,0 +1,17 @@
+#!name=拼多多打卡
+#!desc=拼多多百亿补贴会员每日打卡（自动抓取 CK），打开拼多多百亿补贴会员页自动捕获登录凭证，每天 08:18 自动打卡。脚本源：github.com/ZenMoFeiShi/Qx
+#!author=辣堡
+#!homepage=https://github.com/a974881061/Blue
+#!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg
+
+[Script]
+# 自动抓取 CK：拦截拼多多 App/网页请求，提取 PDDAccessToken / pdd_user_id / anti-token
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pdddk.js, tag=拼多多CK抓取(m), requires-body=false, timeout=10, enabled=true
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pdddk.js, tag=拼多多CK抓取(api), requires-body=false, timeout=10, enabled=true
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pdddk.js, tag=拼多多CK抓取(mobile), requires-body=false, timeout=10, enabled=true
+
+# 每日打卡（每天 08:18）
+cron "18 8 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pdddk.js, tag=拼多多打卡, enabled=true, timeout=120
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
