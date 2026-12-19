@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blue · Loon 插件库</title>
+<meta name="description" content="辣堡自用的 Loon 插件集合，支持搜索、分类筛选和一键导入。">
+<meta name="theme-color" content="#eaf4ff">
+<style>
+:root{
+  --bg:#eff6fc;--ink:#102c49;--muted:#526f8b;--paper:#fff;--line:#d6e5ef;
+  --blue:#086ad7;--pale:#eaf4ff;--top:#eaf9ff;--sea:#abe3fa;--deep:#5cb5f4;
+  --shadow:0 8px 26px #1238591b;--radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#071424;--ink:#eff9ff;--muted:#a0bbd0;--paper:#102339;--line:#1f3a55;
+  --blue:#86ceff;--pale:#1a3957;--top:#09162e;--sea:#0e4365;--deep:#126493;--shadow:0 8px 26px #020b1980;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+header{background:linear-gradient(170deg,var(--top),var(--sea) 55%,var(--deep));padding:34px 18px 58px;position:relative;overflow:hidden}
+header:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 42%);pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+.hero{display:flex;align-items:center;gap:14px}
+.hero img{width:58px;height:58px;border-radius:18px;object-fit:cover;box-shadow:0 8px 18px #0562ac33;background:#fff}
+.hero h1{margin:0;font-size:clamp(26px,7vw,36px);letter-spacing:-.8px}
+.hero p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.stick{position:sticky;top:0;z-index:5;margin:-38px auto 0;max-width:1080px;padding:0 18px 10px;background:linear-gradient(180deg,transparent,var(--bg) 38%)}
+.search{display:flex;align-items:center;gap:9px;height:48px;border-radius:18px;padding:0 15px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--muted)}
+.search input{flex:1;min-width:0;border:none;outline:none;background:none;color:var(--ink);font-size:16px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}
+.chip.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-size:13px;color:var(--muted);margin:8px 2px 4px}
+#list{display:grid;grid-template-columns:1fr;gap:14px;padding:6px 0 56px}
+@media(min-width:700px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.head{display:flex;gap:12px;align-items:flex-start}
+.head img{width:46px;height:46px;border-radius:14px;object-fit:cover;background:#fff;flex:none}
+.tt{min-width:0;flex:1}
+.tt b{display:block;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.sub{font-size:12px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--pale);color:var(--blue)}
+.badge.c-signin{background:#e6f2ff;color:#086ad7}
+.badge.c-collection{background:#f0e9ff;color:#6b46c1}
+.badge.c-tool{background:#fff3db;color:#b76e00}
+.badge.c-clean{background:#e3f8ee;color:#07825f}
+@media (prefers-color-scheme:dark){.badge.c-signin{background:#123a63;color:#86ceff}.badge.c-collection{background:#2c2250;color:#c4b0ff}.badge.c-tool{background:#4a3510;color:#ffd27a}.badge.c-clean{background:#0f3a2c;color:#7fe3bd}}
+.desc{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;height:36px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:var(--pale);color:var(--blue);border:1px solid var(--line)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+dialog{width:min(92%,480px);max-height:86vh;overflow:auto;border:none;border-radius:24px;padding:20px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#03172e66;backdrop-filter:blur(4px)}
+.dhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.dhead img{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#fff}
+.dhead h2{margin:0;font-size:19px;line-height:1.3}
+.dclose{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--pale);color:var(--blue);font-size:18px;line-height:1}
+dialog h3{margin:18px 0 6px;font-size:14px}
+dialog p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.7}
+.code{background:var(--bg);border-radius:12px;padding:10px 12px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--ink);user-select:all;margin:4px 0}
+.ok{font-size:12px;color:#07825f;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <img src="https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg" alt="icon">
+      <div>
+        <h1>Blue · Loon 插件库</h1>
+        <p>辣堡自用 Loon 插件集合 · 点「导入 Loon」即可一键安装</p>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="stick">
+  <div class="wrap">
+    <div class="search">🔍<input id="q" type="search" placeholder="搜索插件、作者、域名…" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+<main class="wrap">
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+<dialog id="dlg"></dialog>
+<footer id="foot"></footer>
+<script>
+const CAT = {all:'全部', signin:'签到', collection:'聚合', tool:'工具', clean:'去广告'};
+const fallbackIcon = 'https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg';
+let DATA = [], cur = 'all';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loonImport = u => 'loon://import?plugin=' + encodeURIComponent(u);
+const webImport = u => 'https://www.nsloon.com/openloon/import?plugin=' + encodeURIComponent(u);
+
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  ta.remove(); return Promise.resolve();
+}
+function toast(t){
+  const d = document.createElement('div');
+  d.textContent = t;
+  d.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#132d46f2;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;z-index:99;box-shadow:0 8px 24px #0005';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1600);
+}
+function chips(){
+  $('#chips').innerHTML = Object.keys(CAT).map(k =>
+    `<button class="chip ${k === cur ? 'sel' : ''}" data-c="${k}">${CAT[k]}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.c; chips(); render(); });
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = DATA.filter(p => {
+    if (cur !== 'all' && p.category !== cur) return false;
+    if (!q) return true;
+    const hay = [p.name, p.desc, p.author, p.schedule, ...(p.hosts || []), ...(p.scripts || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#count').textContent = `共 ${rows.length} 个插件` + (cur !== 'all' ? ` · ${CAT[cur]}` : '');
+  if (!rows.length){ $('#list').innerHTML = '<div class="empty">没有匹配的插件</div>'; return; }
+  $('#list').innerHTML = rows.map((p, i) => {
+    const hosts = (p.hosts || []).length ? `MITM ${p.hosts.length} 个域名` : '无 MITM';
+    return `<article class="card">
+      <div class="head">
+        <img src="${esc(p.icon || fallbackIcon)}" alt="" loading="lazy" onerror="this.src='${fallbackIcon}'">
+        <div class="tt">
+          <b>${esc(p.name)}</b>
+          <div class="sub"><span class="badge c-${esc(p.category)}">${CAT[p.category] || p.category}</span><span>${esc(p.author)}</span></div>
+        </div>
+      </div>
+      <p class="desc">${esc(p.desc || '暂无描述')}</p>
+      <div class="meta"><span>⏰ ${esc(p.schedule)}</span><span>🔗 ${p.requestRules || 0} 条抓取</span><span>🛡 ${hosts}</span></div>
+      <div class="acts">
+        <a class="btn primary" href="${esc(loonImport(p.pluginUrl))}">导入 Loon</a>
+        <button class="btn ghost" data-copy="${esc(p.pluginUrl)}">复制链接</button>
+        <button class="btn ghost" data-detail="${i}">详情</button>
+      </div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy).then(() => toast('插件链接已复制')));
+  document.querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(rows[+b.dataset.detail]));
+}
+function openDetail(p){
+  const dlg = $('#dlg');
+  const hosts = (p.hosts || []).length ? p.hosts.map(h => `<div class="code">${esc(h)}</div>`).join('') : '<p>无</p>';
+  const crons = (p.crons || []).length ? p.crons.map(c => `<div class="code">${esc(c.expr)}${c.tag ? ' · ' + esc(c.tag) : ''}</div>`).join('') : '<p>无定时任务</p>';
+  const scripts = (p.scripts || []).map(s => `<div class="code">${esc(s)}</div>`).join('') || '<p>无脚本</p>';
+  dlg.innerHTML = `<button class="dclose" onclick="document.getElementById('dlg').close()">×</button>
+    <div class="dhead"><img src="${esc(p.icon || fallbackIcon)}" alt="" onerror="this.src='${fallbackIcon}'"><div><h2>${esc(p.name)}</h2><div class="sub"><span class="badge c-${esc(p.category)}">${CAT[p.category] || p.category}</span><span>${esc(p.author)}</span>${p.updated ? `<span>更新 ${esc(p.updated)}</span>` : ''}</div></div></div>
+    <p>${esc(p.desc || '暂无描述')}</p>
+    <h3>定时</h3><p>${esc(p.schedule)}</p>
+    <h3>MITM 域名</h3>${hosts}
+    <h3>定时任务</h3>${crons}
+    <h3>脚本</h3>${scripts}
+    <h3>插件地址</h3><div class="code">${esc(p.pluginUrl)}</div>
+    <div class="acts"><a class="btn primary" href="${esc(loonImport(p.pluginUrl))}">导入 Loon</a><button class="btn ghost" id="cp">复制插件链接</button></div>
+    <div class="acts" style="margin-top:8px"><a class="btn ghost" href="${esc(webImport(p.pluginUrl))}" target="_blank" rel="noopener">网页导入（nsloon）</a><a class="btn ghost" href="${esc(p.pluginUrl)}" target="_blank" rel="noopener">查看源码</a></div>`;
+  dlg.showModal();
+  $('#cp').onclick = () => copyText(p.pluginUrl).then(() => toast('插件链接已复制'));
+}
+async function init(){
+  try {
+    const r = await fetch('./plugins.json', {cache:'no-store'});
+    const d = await r.json();
+    DATA = d.plugins || [];
+    $('#foot').textContent = `共 ${DATA.length} 个插件 · 生成于 ${d.generatedAt || ''} · 仓库 github.com/${d.owner || 'a974881061'}/${d.repo || 'Blue'}`;
+  } catch(e) {
+    $('#list').innerHTML = '<div class="empty">加载 plugins.json 失败：请在 GitHub Pages 上访问</div>';
+    $('#foot').textContent = '';
+  }
+  chips(); render();
+}
+$('#q').addEventListener('input', render);
+init();
+</script>
+</body>
+</html>

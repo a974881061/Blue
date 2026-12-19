@@ -1,0 +1,746 @@
+{
+  "generatedAt": "2026-12-19",
+  "owner": "a974881061",
+  "repo": "Blue",
+  "count": 21,
+  "plugins": [
+    {
+      "slug": "dt_signin",
+      "name": "DT生活签到",
+      "desc": "DT生活微信小程序每日自动签到，每次+10积分。Token抓取无感化：仅拦截启动必调的getUserInfo、不读请求体、相同静默、30分钟内最多通知一次，不影响小程序正常使用。",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:30",
+      "crons": [
+        {
+          "expr": "30 9 * * *",
+          "tag": "DT生活签到",
+          "time": "09:30"
+        }
+      ],
+      "hosts": [
+        "ebeikeapi.ebeck.cn",
+        "*.ebeck.cn"
+      ],
+      "requestRules": 3,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/dt_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/dt_export_token.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/dt_signin.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/dt_api_explorer.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/dt_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fdt_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fdt_signin.plugin"
+    },
+    {
+      "slug": "ibailian_signin",
+      "name": "i百联每日签到",
+      "desc": "App「i百联」每日自动签到 + 积分任务，Token 自动抓取，支持多账号",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/ibl.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "i百联签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "mh5.bl.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/ibailian_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/ibailian_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/ibailian_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fibailian_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fibailian_signin.plugin"
+    },
+    {
+      "slug": "zhonggeng_signin",
+      "name": "中庚漫游城签到",
+      "desc": "微信小程序「中庚漫游城」每日自动签到领积分。Token 自动抓取，支持多账号，在 BoxJS 里切换抓取槽位。",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:10",
+      "crons": [
+        {
+          "expr": "10 9 * * *",
+          "tag": "中庚漫游城签到",
+          "time": "09:10"
+        }
+      ],
+      "hosts": [
+        "shmyc.cjtzn.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/zhonggeng_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/zhonggeng_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/zhonggeng_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fzhonggeng_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fzhonggeng_signin.plugin"
+    },
+    {
+      "slug": "yayi_signin",
+      "name": "亚一金店签到",
+      "desc": "亚一金店微信小程序「签到有礼」每日签到抽奖领积分。多账号（账号1/账号2），在 BoxJS 里切换抓取槽位，互不覆盖。",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/yayi.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:10",
+      "crons": [
+        {
+          "expr": "10 9 * * *",
+          "tag": "亚一金店签到",
+          "time": "09:10"
+        }
+      ],
+      "hosts": [
+        "www.popcentury.cn"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yayi_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yayi_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/yayi_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fyayi_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fyayi_signin.plugin"
+    },
+    {
+      "slug": "huazhu_signin",
+      "name": "华住会签到",
+      "desc": "华住会每日签到，自动抓取 userToken，支持多账号与滑动续期",
+      "author": "Dimlitter / 转换",
+      "homepage": "https://github.com/Dimlitter/huazhu-auto-checkin",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/hzh.jpeg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:05",
+      "crons": [
+        {
+          "expr": "5 9 * * *",
+          "tag": "华住会签到",
+          "time": "09:05"
+        }
+      ],
+      "hosts": [
+        "*.huazhu.com",
+        "-appgw.huazhu.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/huazhu_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/huazhu_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/huazhu_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fhuazhu_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fhuazhu_signin.plugin"
+    },
+    {
+      "slug": "hrt_signin",
+      "name": "华润通签到",
+      "desc": "微信小程序「华润通」每日自动签到，加密凭证自动抓取，支持多账号",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/hrt.jpeg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "华润通签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "mid.huaruntong.cn"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/hrt_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/hrt_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/hrt_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fhrt_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fhrt_signin.plugin"
+    },
+    {
+      "slug": "joycity_signin",
+      "name": "大悦城签到",
+      "desc": "微信小程序「静安大悦城」每日自动签到，基于 mallcoo 猫酷商场系统，Token 自动抓取",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/joycity.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "mallcoo签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "m-crm.joycity.mobi"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mallcoo_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mallcoo_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/joycity_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fjoycity_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fjoycity_signin.plugin"
+    },
+    {
+      "slug": "dalanshu_checkin",
+      "name": "大蓝树每日签到",
+      "desc": "一个对标小红书的男性社区，居然有签到",
+      "author": "fmz200",
+      "homepage": "https://github.com/fmz200/wool_scripts",
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/dalanshu.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 08:30",
+      "crons": [
+        {
+          "expr": "30 8 * * *",
+          "tag": "大蓝树每日签到",
+          "time": "08:30"
+        }
+      ],
+      "hosts": [
+        "dalanshu.top"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cookie/get_cookie.js",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/dalanshu/dalanshu_checkin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/dalanshu_checkin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fdalanshu_checkin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fdalanshu_checkin.plugin"
+    },
+    {
+      "slug": "pingan_jincheng",
+      "name": "平安金橙福利社",
+      "desc": "平安银行金橙福利社每日浏览任务自动完成，每个任务20积分，Cookie自动抓取",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/pingan.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "平安金橙福利社",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "rsb.pingan.com.cn",
+        "rsb2.pingan.com.cn"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pingan_jincheng_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pingan_jincheng_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/pingan_jincheng.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fpingan_jincheng.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fpingan_jincheng.plugin"
+    },
+    {
+      "slug": "rxgyg_signin",
+      "name": "徐汇日月光签到",
+      "desc": "微信小程序「徐汇日月光」每日自动签到，Token 自动抓取 + 过期提醒",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/rxgyg.jpeg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "日月光签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "asem.cjtzn.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/rxgyg_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/rxgyg_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/rxgyg_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Frxgyg_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Frxgyg_signin.plugin"
+    },
+    {
+      "slug": "pdddk",
+      "name": "拼多多打卡",
+      "desc": "拼多多百亿补贴会员每日打卡（自动抓取 CK），打开拼多多百亿补贴会员页自动捕获登录凭证，每天 08:18 自动打卡。脚本源：github.com/ZenMoFeiShi/Qx",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 08:18",
+      "crons": [
+        {
+          "expr": "18 8 * * *",
+          "tag": "拼多多打卡",
+          "time": "08:18"
+        }
+      ],
+      "hosts": [
+        "m.pinduoduo.net",
+        "api.pinduoduo.com",
+        "mobile.yangkeduo.com"
+      ],
+      "requestRules": 3,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/pdddk.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/pdddk.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fpdddk.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fpdddk.plugin"
+    },
+    {
+      "slug": "xxcd_signin",
+      "name": "星星充电签到与任务",
+      "desc": "星星充电微信小程序每日签到与任务（签到、积分、任务领取、充电奖励），打开小程序自动抓取 CK，每天 08:50 自动执行。脚本源：github.com/ZenMoFeiShi/Qx",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/lb.jpg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 08:50",
+      "crons": [
+        {
+          "expr": "50 8 * * *",
+          "tag": "星星充电签到与任务",
+          "time": "08:50"
+        }
+      ],
+      "hosts": [
+        "gateway.starcharge.com",
+        "gateway.sccncdn.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/xxcd_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/xxcd_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fxxcd_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fxxcd_signin.plugin"
+    },
+    {
+      "slug": "yanxuan_daily_sign",
+      "name": "网易严选签到",
+      "desc": "网易严选APP每日签到领积分，Cookie自动抓取",
+      "author": "ddgksf2013 / 辣堡整理",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/68/01/1f6801fa-504c-fbe0-c14e-8f46b8245de2/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.jpg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:10",
+      "crons": [
+        {
+          "expr": "10 9 * * *",
+          "tag": "网易严选签到",
+          "time": "09:10"
+        }
+      ],
+      "hosts": [
+        "act.you.163.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yanxuan_daily_sign.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/yanxuan_daily_sign.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fyanxuan_daily_sign.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fyanxuan_daily_sign.plugin"
+    },
+    {
+      "slug": "mlnb_signin",
+      "name": "茉莉奶白签到",
+      "desc": "微信小程序「茉莉奶白」每日自动签到，Token 自动抓取，支持多账号",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/mlnb.jpeg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "茉莉奶白签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "webapi.qmai.cn"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mlnb_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mlnb_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/mlnb_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fmlnb_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fmlnb_signin.plugin"
+    },
+    {
+      "slug": "xinyao_signin",
+      "name": "鑫耀光环签到",
+      "desc": "微信小程序「鑫耀光环」每日自动签到，Token 自动抓取 + 过期提醒",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/xygh.jpeg",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "鑫耀光环签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "crm.theringlive.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/xinyao_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/xinyao_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/xinyao_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fxinyao_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fxinyao_signin.plugin"
+    },
+    {
+      "slug": "longzhimeng_signin",
+      "name": "龙之梦签到",
+      "desc": "微信小程序「龙之梦城市生活中心」每日自动签到，基于 mallcoo 猫酷商场系统，Token 自动抓取",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/longzhimeng.png",
+      "openUrl": "",
+      "category": "signin",
+      "schedule": "每天 09:00",
+      "crons": [
+        {
+          "expr": "0 9 * * *",
+          "tag": "mallcoo签到",
+          "time": "09:00"
+        }
+      ],
+      "hosts": [
+        "m.mallcoo.cn"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mallcoo_gettoken.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mallcoo_signin.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/longzhimeng_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Flongzhimeng_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Flongzhimeng_signin.plugin"
+    },
+    {
+      "slug": "app_signin",
+      "name": "APP签到合集",
+      "desc": "聚合 paperclip 维护的 6 个 APP 每日签到（签到全部排在每天 9:00 之后）：微博超话、腾讯视频、小米商城、小米有品、龙湖天街App（签到+抽奖，默认停用）、QQ音乐（绿钻+金币+红包雨）。打开对应 App 自动抓 Cookie，随后定时自动签到。脚本源：github.com/MaYIHEI/paperclip",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/app_signin.png",
+      "openUrl": "https://github.com/MaYIHEI/paperclip",
+      "category": "collection",
+      "schedule": "8 个定时任务",
+      "crons": [
+        {
+          "expr": "22 28 9 * * *",
+          "tag": "微博超话签到",
+          "time": "09:28"
+        },
+        {
+          "expr": "15 43 9 * * *",
+          "tag": "腾讯视频签到",
+          "time": "09:43"
+        },
+        {
+          "expr": "48 46 9 * * *",
+          "tag": "小米商城签到",
+          "time": "09:46"
+        },
+        {
+          "expr": "6 7 9 * * *",
+          "tag": "有品签到",
+          "time": "09:07"
+        },
+        {
+          "expr": "0 7-59/15 9-11 * * *",
+          "tag": "龙湖App签到",
+          "time": null
+        },
+        {
+          "expr": "39 35 9 * * *",
+          "tag": "QQ音乐每日任务",
+          "time": "09:35"
+        },
+        {
+          "expr": "33 * 9-10 * * *",
+          "tag": "QQ音乐定时金币",
+          "time": null
+        },
+        {
+          "expr": "41 5 0,8,12,16,20,22 * * *",
+          "tag": "QQ音乐红包雨",
+          "time": null
+        }
+      ],
+      "hosts": [
+        "api.weibo.cn",
+        "pbaccess.video.qq.com",
+        "vip.video.qq.com",
+        "shop-api.retail.mi.com",
+        "m.xiaomiyoupin.com",
+        "gw2c-hw-open.longfor.com",
+        "u6.y.qq.com"
+      ],
+      "requestRules": 6,
+      "scripts": [
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/main/Scripts/qqmusic_silent.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/app_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fapp_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fapp_signin.plugin"
+    },
+    {
+      "slug": "mini_signin",
+      "name": "小程序签到合集",
+      "desc": "聚合 paperclip 维护的 10 个微信小程序每日签到（全部排在每天 9:00 之后）：泡泡玛特、途虎养车、海底捞、名创优品、惠省、龙德广场、龙湖天街、北京华联、味多美、林里。打开对应小程序自动抓 Cookie，随后每日定时签到。脚本源：github.com/MaYIHEI/paperclip",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/mini_signin.png",
+      "openUrl": "https://github.com/MaYIHEI/paperclip",
+      "category": "collection",
+      "schedule": "11 个定时任务",
+      "crons": [
+        {
+          "expr": "41 3 9 * * *",
+          "tag": "泡泡玛特签到",
+          "time": "09:03"
+        },
+        {
+          "expr": "26 11 9 * * *",
+          "tag": "途虎养车签到",
+          "time": "09:11"
+        },
+        {
+          "expr": "58 24 9 * * *",
+          "tag": "海底捞签到",
+          "time": "09:24"
+        },
+        {
+          "expr": "12 33 9 * * *",
+          "tag": "名创优品签到",
+          "time": "09:33"
+        },
+        {
+          "expr": "37 52 9 * * *",
+          "tag": "惠省红包墙签到",
+          "time": "09:52"
+        },
+        {
+          "expr": "19 5 10 * * *",
+          "tag": "龙德广场签到",
+          "time": "10:05"
+        },
+        {
+          "expr": "16 46 9 * * *",
+          "tag": "龙湖天街签到",
+          "time": "09:46"
+        },
+        {
+          "expr": "44 8 9 * * *",
+          "tag": "北京华联签到",
+          "time": "09:08"
+        },
+        {
+          "expr": "8 20 10 * * *",
+          "tag": "松山棉店签到",
+          "time": "10:20"
+        },
+        {
+          "expr": "31 14 9 * * *",
+          "tag": "味多美签到",
+          "time": "09:14"
+        },
+        {
+          "expr": "53 31 10 * * *",
+          "tag": "林里签到兑换",
+          "time": "10:31"
+        }
+      ],
+      "hosts": [
+        "popvip.paquapp.com",
+        "api.tuhu.cn",
+        "superapp-public.kiwa-tech.com",
+        "member-center.miniso.com",
+        "media.meituan.com",
+        "a.china-smartech.com",
+        "gw2c-hw-open.longfor.com",
+        "xapi.weimob.com",
+        "scrm-b.zjian.net",
+        "webapi.qmai.cn"
+      ],
+      "requestRules": 10,
+      "scripts": [
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.cookie.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/songshan/songshan.js",
+        "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/linli.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/mini_signin.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fmini_signin.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fmini_signin.plugin"
+    },
+    {
+      "slug": "unicom_getcookie",
+      "name": "中国联通Cookie抓取",
+      "desc": "中国联通APP Cookie自动抓取，配合其他签到脚本使用。打开APP首页的流量查询即可获取。",
+      "author": "dompling / 辣堡整理",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/Orz-3/mini/master/Color/10010.png",
+      "openUrl": "",
+      "category": "tool",
+      "schedule": "仅抓取（无定时）",
+      "crons": [],
+      "hosts": [
+        "m.client.10010.com",
+        "mxx.client.10010.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/unicom_getcookie.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/unicom_getcookie.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Funicom_getcookie.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Funicom_getcookie.plugin"
+    },
+    {
+      "slug": "jd_carwash_location",
+      "name": "京东洗车位置伪装",
+      "desc": "京东养车位置伪装，绕过500米排队限制，内置22家上海门店，支持切换和自定义坐标",
+      "author": "辣堡",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/jd_carwash.png",
+      "openUrl": "",
+      "category": "tool",
+      "schedule": "仅抓取（无定时）",
+      "crons": [],
+      "hosts": [
+        "api.m.jd.com"
+      ],
+      "requestRules": 1,
+      "scripts": [
+        "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/jd_carwash_location.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/jd_carwash_location.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fjd_carwash_location.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fjd_carwash_location.plugin"
+    },
+    {
+      "slug": "smzdm",
+      "name": "什么值得买",
+      "desc": "自用",
+      "author": "Blue",
+      "homepage": "https://github.com/a974881061/Blue",
+      "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/master/App_icon/120px/smzdm.png",
+      "openUrl": "https://github.com/a974881061/Blue/tree/main/Loon",
+      "category": "clean",
+      "schedule": "仅抓取（无定时）",
+      "crons": [],
+      "hosts": [
+        "app-api.smzdm.com",
+        "homepage-api.smzdm.com",
+        "haojia-api.smzdm.com",
+        "haojia.m.smzdm.com",
+        "baike-api.smzdm.com",
+        "s-api.smzdm.com",
+        "zhiyou.m.smzdm.com"
+      ],
+      "requestRules": 8,
+      "scripts": [
+        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/smzdm/smzdm_remove_ads.js"
+      ],
+      "updated": "2026-12-19",
+      "pluginUrl": "https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/smzdm.plugin",
+      "importUrl": "loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fsmzdm.plugin",
+      "webImportUrl": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fa974881061%2FBlue%2Frefs%2Fheads%2Fmain%2FLoon%2Fsmzdm.plugin"
+    }
+  ]
+}
