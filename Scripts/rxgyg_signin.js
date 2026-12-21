@@ -1,18 +1,18 @@
 /**
  * 徐汇日月光 - 每日签到（多账号版）
  *
- * 功能：支持多账号循环签到，每个账号独立 Token、独立过期检测。
- *       账号1 由 GetToken 脚本自动抓取，其他账号在 BoxJS 手动填写。
+ * 功能：扫描 RXGYG_Token_1/2/3，每个账号用自己槽位的 memberId 签到。
+ *       账号1 由 GetToken 脚本自动抓取，其他账号可手动填写；
+ *       自动槽位会按 JWT 身份写入对应槽位。
  *
  * Loon [Script] 配置：
  * cron "0 9 * * *" script-path=rxgyg_signin.js, tag=日月光签到, enabled=true, timeout=60
  *
  * BoxJS 可配置项：
- * - RXGYG_AccountCount   账号数量（默认 1）
- * - RXGYG_Token_1        账号1 Token（自动抓取）
- * - RXGYG_Token_2        账号2 Token（手动填写）
- * - RXGYG_Token_3        账号3 Token（手动填写）
- * - RXGYG_ExpireWarning  Token 过期预警小时数（默认 6）
+ * - RXGYG_Token_1/2/3   各账号 Token
+ * - RXGYG_MEMBER_ID_1/2/3 各账号 memberId（自动抓取时写入，也可手动补）
+ * - RXGYG_ExpireWarning Token 过期预警小时数（默认 6）
+ * - RXGYG_AccountCount  兼容旧版；自动槽位下会扫描全部 3 个槽位
  */
 
 const $env = (function () {
@@ -35,15 +35,15 @@ function notify(title, sub, body) {
 function finish() { $done(); }
 
 // === 配置 ===
-var accountCount = parseInt($persistentStore.read("RXGYG_AccountCount")) || 1;
+var MAX_SLOTS = 3;
+var TOKEN_PREFIX = "RXGYG_Token_";
+var MEMBER_PREFIX = "RXGYG_MEMBER_ID_";
 var expireWarningHours = parseFloat($persistentStore.read("RXGYG_ExpireWarning")) || 6;
 
 // 兼容旧版：如果只有 RXGYG_Token 没有 RXGYG_Token_1，自动迁移
-if (accountCount >= 1 && !$persistentStore.read("RXGYG_Token_1")) {
-  var oldToken = $persistentStore.read("RXGYG_Token");
-  if (oldToken) {
-    $persistentStore.write(oldToken, "RXGYG_Token_1");
-  }
+if (!$persistentStore.read("RXGYG_Token_1")) {
+  var legacyToken = $persistentStore.read("RXGYG_Token");
+  if (legacyToken) $persistentStore.write(legacyToken, "RXGYG_Token_1");
 }
 
 // === 结果汇总 ===
@@ -51,23 +51,30 @@ var results = [];
 var expiredAccounts = [];
 
 // === JWT 解析 ===
-function parseJwtExp(token) {
+function parseJwtPayload(token) {
   try {
-    var parts = token.split(".");
+    var parts = String(token).split(".");
     if (parts.length < 2) return null;
     var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4 !== 0) b64 += "=";
-    var payload = JSON.parse(atob(b64));
-    return payload.exp || null;
+    return JSON.parse(atob(b64));
   } catch (e) {
     return null;
   }
 }
 
+function identityOf(token) {
+  var p = parseJwtPayload(token) || {};
+  var vals = [p.jti, p.memberId, p.userId, p.uid, p.sub];
+  for (var i = 0; i < vals.length; i++) {
+    if (vals[i] != null && /^\d+$/.test(String(vals[i]))) return String(vals[i]);
+  }
+  return "";
+}
+
 // === 单账号签到 ===
 function signInAccount(index, callback) {
-  var storeKey = "RXGYG_Token_" + index;
-  var token = $persistentStore.read(storeKey);
+  var token = $persistentStore.read(TOKEN_PREFIX + index);
   var label = "账号" + index;
 
   if (!token) {
@@ -77,7 +84,8 @@ function signInAccount(index, callback) {
   }
 
   // JWT 过期检测
-  var exp = parseJwtExp(token);
+  var payload = parseJwtPayload(token);
+  var exp = payload && payload.exp;
   if (exp) {
     var nowSec = Math.floor(Date.now() / 1000);
     var remainSec = exp - nowSec;
@@ -93,6 +101,18 @@ function signInAccount(index, callback) {
     }
   }
 
+  var memberId = $persistentStore.read(MEMBER_PREFIX + index) || identityOf(token);
+  if (!memberId) {
+    results.push(label + ": 缺少 memberId（JWT 无身份字段），请重新进签到页抓取");
+    callback();
+    return;
+  }
+  if (!/^\d+$/.test(String(memberId))) {
+    results.push(label + ": memberId 非数字（" + memberId + "），无法签到");
+    callback();
+    return;
+  }
+
   // 执行签到
   var url = "https://asemp.cjtzn.com/api/user/memberSign/sign";
   var headers = {
@@ -102,10 +122,13 @@ function signInAccount(index, callback) {
     "Connection": "keep-alive",
     "Accept-Encoding": "gzip,compress,br,deflate",
     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.75(0x18004b2f) NetType/WIFI Language/zh_CN",
-    "Content-Length": "58",
     "Host": "asemp.cjtzn.com"
   };
-  var body = "{\"currentMemberId\":13,\"projectId\":13,\"memberId\":257419453}";
+  var body = JSON.stringify({
+    currentMemberId: 13,
+    projectId: 13,
+    memberId: Number(memberId)
+  });
 
   $httpClient.post({
     url: url,
@@ -136,26 +159,32 @@ function signInAccount(index, callback) {
   });
 }
 
-// === 顺序执行所有账号 ===
-var currentIndex = 1;
+// === 顺序执行所有已填槽位 ===
+var accounts = [];
+for (var i = 1; i <= MAX_SLOTS; i++) {
+  if ($persistentStore.read(TOKEN_PREFIX + i)) accounts.push(i);
+}
+var currentIdx = 0;
 
 function processNext() {
-  if (currentIndex > accountCount) {
-    // 全部完成，发送汇总通知
+  if (currentIdx >= accounts.length) {
+    if (accounts.length === 0) {
+      results.push("未配置 Token");
+    }
     var summary = results.join("\n");
 
     if (expiredAccounts.length > 0) {
-      notify("日月光签到", expiredAccounts.join("、") + " Token 已过期", summary);
+      notify("徐汇日月光签到", expiredAccounts.join("、") + " Token 已过期", summary);
     } else {
-      notify("日月光签到", "共 " + accountCount + " 个账号", summary);
+      notify("徐汇日月光签到", "共 " + accounts.length + " 个账号", summary);
     }
     finish();
     return;
   }
 
-  signInAccount(currentIndex, function () {
-    currentIndex++;
-    processNext();
+  var index = accounts[currentIdx++];
+  signInAccount(index, function () {
+    setTimeout(processNext, 1500);
   });
 }
 

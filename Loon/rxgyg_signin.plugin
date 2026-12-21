@@ -1,5 +1,5 @@
 #!name=徐汇日月光签到
-#!desc=微信小程序「徐汇日月光」每日自动签到，Token 自动抓取 + 过期提醒
+#!desc=微信小程序「徐汇日月光」每日自动签到，JWT 自动匹配账号槽位 + 过期提醒
 #!author=辣堡
 #!homepage=https://github.com/a974881061/Blue
 #!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/rxgyg.jpeg

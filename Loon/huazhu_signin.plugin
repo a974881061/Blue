@@ -1,5 +1,5 @@
 #!name=华住会签到
-#!desc=华住会每日签到，自动抓取 userToken，支持多账号与滑动续期
+#!desc=华住会每日签到，自动抓取 userToken，多账号半自动槽位与滑动续期
 #!author=Dimlitter / 转换
 #!homepage=https://github.com/Dimlitter/huazhu-auto-checkin
 #!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/hzh.jpeg

@@ -1,12 +1,13 @@
 #!name=亚一金店签到
-#!desc=亚一金店微信小程序「签到有礼」每日签到抽奖领积分。多账号（账号1/账号2），在 BoxJS 里切换抓取槽位，互不覆盖。
+#!desc=亚一金店微信小程序「签到有礼」每日签到抽奖领积分。多账号（账号1/2/3），按会员信息自动匹配抓取槽位，互不覆盖。
 #!author=辣堡
 #!homepage=https://github.com/a974881061/Blue
 #!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/yayi.png
 
 [Script]
-# Token 抓取：拦截 popcentury.cn 任意业务请求，从 Cookie 提取 JSESSIONID 写入 BoxJS「抓取槽位」选定的账号
-http-request ^https?:\/\/www\.popcentury\.cn\/scrm-rz-minip-yi\/ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yayi_gettoken.js, tag=亚一Token抓取, requires-body=false, timeout=10, enabled=true
+# Token/身份抓取：拦截 showMemberInfo.do 的响应，从 data.memberId/mobile 自动匹配槽位
+# 不在 request 阶段发额外请求，响应原样放行
+http-response ^https?:\/\/www\.popcentury\.cn\/scrm-rz-minip-yi\/memberController\/showMemberInfo\.do script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yayi_gettoken.js, tag=亚一Token抓取, requires-body=true, timeout=10, enabled=true
 
 # 每日签到抽奖（每天 09:10）
 cron "10 9 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/yayi_signin.js, tag=亚一金店签到, enabled=true, timeout=60

@@ -1,5 +1,5 @@
 #!name=i百联每日签到
-#!desc=App「i百联」每日自动签到 + 积分任务，Token 自动抓取，支持多账号
+#!desc=App「i百联」每日自动签到 + 积分任务，凭证自动抓取，多账号半自动槽位
 #!author=辣堡
 #!homepage=https://github.com/a974881061/Blue
 #!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/ibl.png

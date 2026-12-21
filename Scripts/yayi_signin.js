@@ -15,6 +15,8 @@
  */
 
 var TOKEN_KEY_PREFIX = "YAYI_TOKEN_";
+var MEMBER_KEY_PREFIX = "YAYI_MEMBER_ID_";
+var LABEL_KEY_PREFIX = "YAYI_LABEL_";
 var RESULT_KEY_PREFIX = "YAYI_LAST_RESULT_";
 var BASE = "https://www.popcentury.cn/scrm-rz-minip-yi";
 var SCENE_CODE = "7Bv2hOwXiWHz";
@@ -83,11 +85,19 @@ function post(jsessionid, path, headers, retry) {
   });
 }
 
-function withInfo(jsessionid, out) {
+function withInfo(jsessionid, slot, out) {
   return post(jsessionid, "/memberController/showMemberInfo.do", jsonHeaders(jsessionid), 0)
     .then(function (r) {
       if (r.ok && r.json && r.json.code === "200" && r.json.data) {
-        if (r.json.data.pointsBalance != null) out.points = r.json.data.pointsBalance;
+        var d = r.json.data;
+        if (d.pointsBalance != null) out.points = d.pointsBalance;
+        if (d.memberId != null) {
+          $persistentStore.write(String(d.memberId), MEMBER_KEY_PREFIX + slot);
+        }
+        var mobile = String(d.mobile || d.phone || "");
+        var label = mobile.length >= 4 ? ("尾号" + mobile.slice(-4))
+          : (d.memberName || d.nickName || d.nickname || "");
+        if (label) $persistentStore.write(String(label), LABEL_KEY_PREFIX + slot);
       }
       return out;
     })
@@ -128,7 +138,7 @@ function signIn(slot) {
             out.ok = true;
             out.drawn = true;
             out.summary = "抽奖成功：" + (PRIZE[aid] || ("奖项" + aid));
-            return withInfo(jsessionid, out);
+            return withInfo(jsessionid, slot, out);
           }
           // 非 200：明确记录服务端原始反馈
           out.summary = "抽奖未成功(code=" + j2.code + "): " + (j2.message || "无返回信息");
@@ -140,7 +150,7 @@ function signIn(slot) {
 
 function run() {
   var slots = [];
-  for (var s = 1; s <= 2; s++) {
+  for (var s = 1; s <= 3; s++) {
     if ($persistentStore.read(TOKEN_KEY_PREFIX + s)) slots.push(s);
   }
   if (!slots.length) {

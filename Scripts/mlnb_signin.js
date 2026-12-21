@@ -29,7 +29,8 @@ function notify(title, sub, body) {
 function finish() { $done(); }
 
 // === 配置 ===
-var accountCount = parseInt($persistentStore.read("MLNB_AccountCount")) || 1;
+var MAX_SLOTS = 3;
+var TOKEN_PREFIX = "MLNB_Token_";
 
 // === 结果汇总 ===
 var results = [];
@@ -90,20 +91,25 @@ function signInAccount(index, callback) {
   });
 }
 
-// === 顺序执行所有账号 ===
-var currentIndex = 1;
+// === 顺序执行所有已填槽位 ===
+var accounts = [];
+for (var i = 1; i <= MAX_SLOTS; i++) {
+  if ($persistentStore.read(TOKEN_PREFIX + i)) accounts.push(i);
+}
+var currentIdx = 0;
 
 function processNext() {
-  if (currentIndex > accountCount) {
+  if (currentIdx >= accounts.length) {
+    if (accounts.length === 0) results.push("未配置 Token");
     var summary = results.join("\n");
-    notify("茉莉奶白签到", "共 " + accountCount + " 个账号", summary);
+    notify("茉莉奶白签到", "共 " + accounts.length + " 个账号", summary);
     finish();
     return;
   }
 
-  signInAccount(currentIndex, function () {
-    currentIndex++;
-    processNext();
+  var index = accounts[currentIdx++];
+  signInAccount(index, function () {
+    setTimeout(processNext, 1000);
   });
 }
 

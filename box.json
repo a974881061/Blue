@@ -136,6 +136,7 @@
       "id": "rxgyg-signin",
       "name": "徐汇日月光签到（多账号）",
       "keys": [
+        "RXGYG_CAPTURE_SLOT",
         "RXGYG_AccountCount",
         "RXGYG_Token_1",
         "RXGYG_Token_2",
@@ -144,11 +145,19 @@
       ],
       "settings": [
         {
+          "id": "RXGYG_CAPTURE_SLOT",
+          "name": "抓取槽位（账号）",
+          "val": "auto",
+          "type": "select",
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按 JWT 里的 memberId 自动匹配槽位；1/2/3：强制写入指定槽位。默认 auto。"
+        },
+        {
           "id": "RXGYG_AccountCount",
-          "name": "账号数量",
+          "name": "账号数量（兼容旧版）",
           "val": 1,
           "type": "text",
-          "desc": "需要签到的账号数量，默认 1。增加后下方会出现更多 Token 输入框。"
+          "desc": "兼容旧版设置；自动槽位会扫描 1-3 所有已填 Token，不再依赖此值。"
         },
         {
           "id": "RXGYG_Token_1",
@@ -161,21 +170,21 @@
         },
         {
           "id": "RXGYG_Token_2",
-          "name": "账号2 Token（手动填写）",
+          "name": "账号2 Token（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "手动粘贴账号2的 JWT Token。"
+          "desc": "自动槽位会按 memberId 写入；也可手动粘贴账号2的 JWT Token。"
         },
         {
           "id": "RXGYG_Token_3",
-          "name": "账号3 Token（手动填写）",
+          "name": "账号3 Token（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "手动粘贴账号3的 JWT Token。"
+          "desc": "自动槽位会按 memberId 写入；也可手动粘贴账号3的 JWT Token。"
         },
         {
           "id": "RXGYG_ExpireWarning",
@@ -197,14 +206,14 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/rxgyg_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：打开小程序自动抓取 Token，无需手动操作</li>",
-        "<li><b>账号2/3</b>：需手动登录对应微信账号，打开小程序后用抓包工具获取 Token，粘贴到上方输入框</li>",
-        "<li>修改「账号数量」控制参与签到的账号数</li>",
+        "<li><b>默认 auto</b>：按 JWT 里的 memberId 自动匹配槽位；同一账号覆盖原槽，新账号填第一个空槽</li>",
+        "<li><b>槽位全满</b>：覆盖最久未使用的槽位；需要强制指定时把「抓取槽位」改成 1/2/3</li>",
+        "<li>账号 2/3 也可以手动粘贴 JWT 到对应 Token 输入框</li>",
         "</ol>",
         "<h4>激活 Token</h4>",
         "<ol>",
-        "<li>安装插件后打开微信小程序「徐汇日月光」，触发 Token 自动抓取</li>",
-        "<li>收到「账号1 已更新」通知后即可等待每日自动签到</li>",
+        "<li>安装插件后打开微信小程序「徐汇日月光」，进入签到页触发 Token 自动抓取</li>",
+        "<li>收到「账号N Token 已更新」通知后即可等待每日自动签到</li>",
         "</ol>"
       ]
     },
@@ -212,6 +221,7 @@
       "id": "mlnb-signin",
       "name": "茉莉奶白签到（多账号）",
       "keys": [
+        "MLNB_CAPTURE_SLOT",
         "MLNB_AccountCount",
         "MLNB_Token_1",
         "MLNB_Token_2",
@@ -219,11 +229,19 @@
       ],
       "settings": [
         {
+          "id": "MLNB_CAPTURE_SLOT",
+          "name": "抓取槽位（账号）",
+          "val": "auto",
+          "type": "select",
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按 token 相等 -> 空槽 -> 最旧兜底；Qm-User-Token 不透明，无法真正区分账号。1/2/3 为强制指定。"
+        },
+        {
           "id": "MLNB_AccountCount",
-          "name": "账号数量",
+          "name": "账号数量（兼容旧版）",
           "val": 1,
           "type": "text",
-          "desc": "需要签到的账号数量，默认 1。"
+          "desc": "兼容旧版设置；签到脚本会扫描 1-3 所有已填 Token，不再依赖此值。"
         },
         {
           "id": "MLNB_Token_1",
@@ -236,21 +254,21 @@
         },
         {
           "id": "MLNB_Token_2",
-          "name": "账号2 Token（手动填写）",
+          "name": "账号2 Token（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "手动粘贴账号2的 Qm-User-Token。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号2的 Qm-User-Token。"
         },
         {
           "id": "MLNB_Token_3",
-          "name": "账号3 Token（手动填写）",
+          "name": "账号3 Token（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "手动粘贴账号3的 Qm-User-Token。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号3的 Qm-User-Token。"
         }
       ],
       "author": "@辣堡",
@@ -265,14 +283,14 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/mlnb_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：打开小程序自动抓取 Token，无需手动操作</li>",
-        "<li><b>账号2/3</b>：需手动登录对应微信账号，用抓包工具获取 Qm-User-Token，粘贴到上方输入框</li>",
-        "<li>修改「账号数量」控制参与签到的账号数</li>",
+        "<li><b>默认 auto</b>：按 token 完全相同 -> 空槽 -> 最旧写入；同一 token 再次抓取会覆盖原槽</li>",
+        "<li><b>限制</b>：Qm-User-Token 不透明，token 刷新后无法判断是不是同一账号；全满时可能覆盖最久未用账号</li>",
+        "<li>需要强制指定时把「抓取槽位」改成 1/2/3；账号 2/3 也可手动粘贴 Token</li>",
         "</ol>",
         "<h4>激活 Token</h4>",
         "<ol>",
         "<li>安装插件后打开微信小程序「茉莉奶白」，触发 Token 自动抓取</li>",
-        "<li>收到「账号1 已更新」通知后即可等待每日自动签到</li>",
+        "<li>收到「账号N Token 已更新」通知后即可等待每日自动签到</li>",
         "</ol>"
       ]
     },
@@ -280,6 +298,7 @@
       "id": "hrt-signin",
       "name": "华润通签到（多账号）",
       "keys": [
+        "HRT_CAPTURE_SLOT",
         "HRT_AccountCount",
         "HRT_Body_1",
         "HRT_Body_2",
@@ -287,11 +306,19 @@
       ],
       "settings": [
         {
+          "id": "HRT_CAPTURE_SLOT",
+          "name": "抓取槽位（账号）",
+          "val": "auto",
+          "type": "select",
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按加密 body 相等 -> 空槽 -> 最旧兜底；加密凭证无法识别账号。1/2/3 为强制指定。"
+        },
+        {
           "id": "HRT_AccountCount",
-          "name": "账号数量",
+          "name": "账号数量（兼容旧版）",
           "val": 1,
           "type": "text",
-          "desc": "需要签到的账号数量，默认 1。"
+          "desc": "兼容旧版设置；签到脚本会扫描 1-3 所有已填凭证，不再依赖此值。"
         },
         {
           "id": "HRT_Body_1",
@@ -304,21 +331,21 @@
         },
         {
           "id": "HRT_Body_2",
-          "name": "账号2 签到凭证（手动填写）",
+          "name": "账号2 签到凭证（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "手动粘贴账号2的加密请求体。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号2的加密请求体。"
         },
         {
           "id": "HRT_Body_3",
-          "name": "账号3 签到凭证（手动填写）",
+          "name": "账号3 签到凭证（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "手动粘贴账号3的加密请求体。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号3的加密请求体。"
         }
       ],
       "author": "@辣堡",
@@ -334,8 +361,10 @@
         "<h4>使用说明</h4>",
         "<ol>",
         "<li>安装插件后打开微信小程序「华润通」→ 进入签到页面 → 点击签到</li>",
-        "<li>收到「账号1 已更新」通知后凭证即已保存</li>",
-        "<li><b>注意</b>：华润通签到 API 使用加密请求体，凭证有效期有限，过期后需重新打开小程序签到</li>",
+        "<li>收到「账号N 凭证已更新」通知后凭证即已保存</li>",
+        "<li><b>默认 auto</b>：按凭证相等 -> 空槽 -> 最旧写入；同一凭证覆盖原槽，新账号优先填空槽</li>",
+        "<li><b>限制</b>：签到 API 使用全加密 body，无法识别账号；三槽全满时可能覆盖最久未用账号</li>",
+        "<li><b>注意</b>：凭证有效期有限，过期后需重新打开小程序签到页面触发更新</li>",
         "</ol>"
       ]
     },
@@ -343,6 +372,7 @@
       "id": "ibailian-signin",
       "name": "i百联签到（多账号）",
       "keys": [
+        "IBL_CAPTURE_SLOT",
         "IBL_AccountCount",
         "IBL_Creds_1",
         "IBL_Creds_2",
@@ -350,11 +380,19 @@
       ],
       "settings": [
         {
+          "id": "IBL_CAPTURE_SLOT",
+          "name": "抓取槽位（账号）",
+          "val": "auto",
+          "type": "select",
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按 membertoken 相等 -> 空槽 -> 最旧兜底；membertoken 不透明，无法真正区分账号。1/2/3 为强制指定。"
+        },
+        {
           "id": "IBL_AccountCount",
-          "name": "账号数量",
+          "name": "账号数量（兼容旧版）",
           "val": 1,
           "type": "text",
-          "desc": "需要签到的账号数量，默认 1。增加后下方会出现更多凭证输入框。"
+          "desc": "兼容旧版设置；签到脚本会扫描 1-3 所有已填凭证，不再依赖此值。"
         },
         {
           "id": "IBL_Creds_1",
@@ -367,21 +405,21 @@
         },
         {
           "id": "IBL_Creds_2",
-          "name": "账号2 凭证（手动填写）",
+          "name": "账号2 凭证（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "手动粘贴账号2的凭证 JSON。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号2的凭证 JSON。"
         },
         {
           "id": "IBL_Creds_3",
-          "name": "账号3 凭证（手动填写）",
+          "name": "账号3 凭证（自动/手动）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "手动粘贴账号3的凭证 JSON。"
+          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号3的凭证 JSON。"
         }
       ],
       "author": "@辣堡",
@@ -396,14 +434,14 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/ibailian_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：打开 i百联 App 积分页自动抓取凭证，无需手动操作</li>",
-        "<li><b>账号2/3</b>：需手动抓包 mh5.bl.com 的 h5_gateway 请求获取凭证 JSON，粘贴到上方输入框</li>",
-        "<li>修改「账号数量」控制参与签到的账号数</li>",
+        "<li><b>默认 auto</b>：按 membertoken 相等 -> 空槽 -> 最旧写入；同一 token 覆盖原槽</li>",
+        "<li><b>限制</b>：membertoken 是不透明 token，刷新后无法判断是不是同一账号；三槽全满时可能覆盖最久未用账号</li>",
+        "<li>需要强制指定时把「抓取槽位」改成 1/2/3；账号 2/3 也可手动粘贴凭证 JSON</li>",
         "</ol>",
         "<h4>激活凭证</h4>",
         "<ol>",
         "<li>安装插件后打开 App「i百联」→ 进入积分/签到页，触发凭证自动抓取</li>",
-        "<li>收到「账号1 已更新」通知后即可等待每日 9:00 自动签到</li>",
+        "<li>收到「账号N 凭证已更新」通知后即可等待每日 9:00 自动签到</li>",
         "</ol>"
       ]
     },
@@ -413,16 +451,17 @@
       "keys": [
         "YAYI_CAPTURE_SLOT",
         "YAYI_TOKEN_1",
-        "YAYI_TOKEN_2"
+        "YAYI_TOKEN_2",
+        "YAYI_TOKEN_3"
       ],
       "settings": [
         {
           "id": "YAYI_CAPTURE_SLOT",
           "name": "抓取槽位（账号）",
-          "val": "1",
+          "val": "auto",
           "type": "select",
-          "items": ["1", "2"],
-          "desc": "选择把即将抓取的 Token 写入哪个账号槽位。抓取账号2前先在这里切到 2，再打开亚一金店小程序。"
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按 showMemberInfo 返回的 memberId 自动匹配槽位；1/2/3：强制写入指定槽位。默认 auto。"
         },
         {
           "id": "YAYI_TOKEN_1",
@@ -431,7 +470,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "由 GetToken 脚本自动抓取的 JSESSIONID。打开亚一金店小程序后自动写入，无需手动填写。"
+          "desc": "由 GetToken 脚本自动抓取的 JSESSIONID。打开亚一金店小程序的会员/签到页后自动写入。"
         },
         {
           "id": "YAYI_TOKEN_2",
@@ -440,7 +479,16 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "先把上方「抓取槽位」切到 2，再打开亚一金店小程序自动抓取写入。"
+          "desc": "切到账号2打开会员/签到页后自动抓取写入；也可把「抓取槽位」固定为 2。"
+        },
+        {
+          "id": "YAYI_TOKEN_3",
+          "name": "账号3 Token（自动抓取）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 2,
+          "desc": "切到账号3打开会员/签到页后自动抓取写入；也可把「抓取槽位」固定为 3。"
         }
       ],
       "author": "@辣堡",
@@ -455,14 +503,15 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/yayi_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：默认槽位，打开亚一金店小程序自动抓取 Token</li>",
-        "<li><b>账号2</b>：先在本页把「抓取槽位」切到 2，再打开小程序自动抓取</li>",
-        "<li>切换回账号1只需把「抓取槽位」改回 1</li>",
+        "<li><b>默认 auto</b>：按 showMemberInfo 返回的 memberId 自动匹配槽位；同一账号覆盖原槽，新账号填第一个空槽</li>",
+        "<li>若响应没有 memberId，仍会按 token 相等 -> 空槽 -> 最旧写入；签到可用，但无法自动区分账号</li>",
+        "<li>三个槽位全满时覆盖最久未使用的槽位；需要强制指定时把「抓取槽位」改成 1/2/3</li>",
+        "<li>抓取只解析 showMemberInfo 响应，不再额外发请求，不阻塞小程序</li>",
         "</ol>",
         "<h4>激活 Token</h4>",
         "<ol>",
-        "<li>安装插件后打开微信小程序「亚一金店」，进入签到页面触发 Token 抓取</li>",
-        "<li>收到「账号1 Token 已更新」通知后即可等待每日 9:10 自动签到抽奖</li>",
+        "<li>安装插件后打开微信小程序「亚一金店」，进入会员/签到页面触发抓取</li>",
+        "<li>收到「账号N Token 已更新」通知后即可等待每日 9:10 自动签到抽奖</li>",
         "</ol>"
       ]
     },
@@ -479,10 +528,10 @@
         {
           "id": "HZ_CAPTURE_SLOT",
           "name": "抓取槽位（账号）",
-          "val": "1",
+          "val": "auto",
           "type": "select",
-          "items": ["1", "2", "3"],
-          "desc": "选择把即将抓取的 Token 写入哪个账号槽位。抓取账号2/3前先在这里切换，再打开华住会 App/小程序。"
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：token 可解析时按身份匹配，否则按空槽/最旧兜底；1/2/3：强制指定槽位。默认 auto。"
         },
         {
           "id": "HZ_TOKEN_1",
@@ -491,7 +540,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "由 GetToken 脚本自动抓取的 userToken。打开华住会 App/小程序后自动写入，无需手动填写。"
+          "desc": "由 GetToken 脚本自动抓取的 userToken。打开华住会 App/小程序后立即写入，不阻塞原请求。"
         },
         {
           "id": "HZ_TOKEN_2",
@@ -500,7 +549,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "先把上方「抓取槽位」切到 2，再打开华住会 App/小程序自动抓取写入。"
+          "desc": "自动槽位会按空槽/已学身份写入；也可把「抓取槽位」固定为 2。"
         },
         {
           "id": "HZ_TOKEN_3",
@@ -509,7 +558,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "先把上方「抓取槽位」切到 3，再打开华住会 App/小程序自动抓取写入。"
+          "desc": "自动槽位会按空槽/已学身份写入；也可把「抓取槽位」固定为 3。"
         }
       ],
       "author": "@辣堡",
@@ -524,14 +573,15 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/huazhu_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：默认槽位，打开华住会 App/小程序自动抓取 Token</li>",
-        "<li><b>账号2/3</b>：先在本页把「抓取槽位」切到对应账号，再打开华住会自动抓取</li>",
-        "<li>切换回账号1只需把「抓取槽位」改回 1</li>",
+        "<li><b>默认 auto</b>：userToken 不透明，抓取时按 token 相等 -> 空槽 -> 最旧写入；同一 token 覆盖原槽</li>",
+        "<li><b>限制</b>：新 userToken 无法在抓取时识别账号；三槽全满时可能覆盖最久未用账号</li>",
+        "<li>签到后会把 sign_header 的会员标识写入 HZ_MEMBER_ID_n/HZ_LABEL_n，仅用于通知展示，不能反查新 token</li>",
+        "<li>需要强制指定时把「抓取槽位」改成 1/2/3</li>",
         "</ol>",
         "<h4>激活 Token</h4>",
         "<ol>",
-        "<li>安装插件后打开华住会 App 或微信小程序，进入签到页面触发 Token 抓取</li>",
-        "<li>收到「账号1 Token 已更新」通知后即可等待每日 9:05 自动签到</li>",
+        "<li>安装插件后打开华住会 App/小程序，进入签到页触发 Token 抓取</li>",
+        "<li>收到「账号N Token 已更新」通知后即可等待每日 9:05 自动签到</li>",
         "<li>userToken 通常数周到数月有效，过期后重新打开 App 抓一次即可</li>",
         "</ol>"
       ]
@@ -570,7 +620,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "先把上方「抓取槽位」切到 2，再打开中庚漫游城小程序签到页自动抓取写入。"
+          "desc": "自动槽位会按 memberId 写入；也可把「抓取槽位」固定为 2。"
         },
         {
           "id": "ZG_TOKEN_3",
@@ -579,7 +629,7 @@
           "type": "textarea",
           "autoGrow": true,
           "rows": 2,
-          "desc": "先把上方「抓取槽位」切到 3，再打开中庚漫游城小程序签到页自动抓取写入。"
+          "desc": "自动槽位会按 memberId 写入；也可把「抓取槽位」固定为 3。"
         }
       ],
       "author": "@辣堡",

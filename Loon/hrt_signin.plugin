@@ -1,5 +1,5 @@
 #!name=华润通签到
-#!desc=微信小程序「华润通」每日自动签到，加密凭证自动抓取，支持多账号
+#!desc=微信小程序「华润通」每日自动签到，加密凭证自动抓取，多账号半自动槽位
 #!author=辣堡
 #!homepage=https://github.com/a974881061/Blue
 #!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/hrt.jpeg

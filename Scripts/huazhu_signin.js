@@ -16,8 +16,11 @@
 
 var TOKEN_PREFIX = "HZ_TOKEN_";
 var RESULT_PREFIX = "HZ_LAST_RESULT_";
+var MEMBER_PREFIX = "HZ_MEMBER_ID_";
+var LABEL_PREFIX = "HZ_LABEL_";
+var SEEN_PREFIX = "HZ_SLOT_SEEN_";
 var API = "https://appgw.huazhu.com";
-var MAX_SLOTS = 10;
+var MAX_SLOTS = 3;
 var RETRY = 3;
 
 var UA =
@@ -83,10 +86,23 @@ function apiGet(path, token, attempts, cb) {
   });
 }
 
-function fetchStatus(token, cb) {
+function fetchStatus(token, slot, cb) {
   apiGet("/game/sign_header", token, 1, function (s) {
     try {
       var c = JSON.parse(s.body).content || {};
+      console.log("[华住] 账号" + slot + " sign_header content keys=" + Object.keys(c).join(","));
+      var info = c.member || c.userInfo || c.memberInfo || {};
+      var mid = c.memberId != null ? c.memberId
+        : (info.memberId != null ? info.memberId
+          : (c.uid != null ? c.uid : info.uid));
+      var mobile = c.mobile || c.phone || info.mobile || info.phone || "";
+      var name = c.memberName || c.nickName || c.name ||
+        info.memberName || info.nickName || info.name || "";
+      if (mid != null && String(mid) !== "") {
+        $persistentStore.write(String(mid), MEMBER_PREFIX + slot);
+      }
+      if (mobile) $persistentStore.write("尾号" + String(mobile).slice(-4), LABEL_PREFIX + slot);
+      else if (name) $persistentStore.write(String(name), LABEL_PREFIX + slot);
       cb(" 积分" + (c.memberPoint != null ? c.memberPoint : "?") +
         " 今年累计签到" + (c.yearSignInCount != null ? c.yearSignInCount : "?") + "天");
     } catch (e) {
@@ -118,11 +134,11 @@ function signOne(slot, token, cb) {
       var msg = d.message || "";
       var fresh = getRefreshedToken(r.resp);
       if (code === 200) {
-        fetchStatus(token, function (stat) {
+        fetchStatus(token, slot, function (stat) {
           cb(true, tag + " 签到成功" + stat, fresh);
         });
       } else if (code === 5001 || code === 5004) {
-        fetchStatus(token, function (stat) {
+        fetchStatus(token, slot, function (stat) {
           cb(true, tag + " 今日已签到" + stat, fresh);
         });
       } else {
@@ -159,8 +175,9 @@ function run() {
       } else {
         allOk = false;
       }
-      if (fresh && fresh !== acc.token && accounts.length === 1) {
+      if (fresh && fresh !== acc.token) {
         $persistentStore.write(fresh, TOKEN_PREFIX + acc.slot);
+        $persistentStore.write(String(Date.now()), SEEN_PREFIX + acc.slot);
         results.push("账号" + acc.slot + " 检测到服务端下发新 token，已自动续期保存");
       }
       setTimeout(next, 1000);

@@ -11,10 +11,10 @@
  * cron "0 9 * * *" script-path=ibailian_signin.js, tag=i百联签到, enabled=true, timeout=60
  *
  * BoxJS 可配置项：
- * - IBL_AccountCount  账号数量（默认 1）
+ * - IBL_AccountCount  兼容旧版；签到会扫描 1-3 所有已填凭证
  * - IBL_Creds_1       账号1 凭证 JSON（自动抓取，含 membertoken/devicekey/smDeviceid）
- * - IBL_Creds_2       账号2 凭证 JSON（手动填写）
- * - IBL_Creds_3       账号3 凭证 JSON（手动填写）
+ * - IBL_Creds_2       账号2 凭证 JSON（自动/手动）
+ * - IBL_Creds_3       账号3 凭证 JSON（自动/手动）
  */
 const $env = (function () {
   const isLoon = typeof $loon !== "undefined";
@@ -163,7 +163,8 @@ function parseResponse(text) {
 }
 
 // === 配置 ===
-var accountCount = parseInt($persistentStore.read("IBL_AccountCount")) || 1;
+var MAX_SLOTS = 3;
+var CREDS_PREFIX = "IBL_Creds_";
 
 // === 结果汇总 ===
 var results = [];
@@ -395,19 +396,25 @@ function processAccount(index, callback) {
   });
 }
 
-// === 顺序执行所有账号 ===
-var currentIndex = 1;
+// === 顺序执行所有已填槽位 ===
+var accounts = [];
+for (var i = 1; i <= MAX_SLOTS; i++) {
+  if ($persistentStore.read(CREDS_PREFIX + i)) accounts.push(i);
+}
+var currentIdx = 0;
+
 function processNext() {
-  if (currentIndex > accountCount) {
+  if (currentIdx >= accounts.length) {
+    if (accounts.length === 0) results.push("未配置凭证");
     var summary = results.join("\n");
-    var sub = "共 " + accountCount + " 个账号，总计 +" + totalPoints + " 积分";
+    var sub = "共 " + accounts.length + " 个账号，总计 +" + totalPoints + " 积分";
     notify("i百联签到+任务", sub, summary);
     finish();
     return;
   }
-  processAccount(currentIndex, function () {
-    currentIndex++;
-    processNext();
+  var index = accounts[currentIdx++];
+  processAccount(index, function () {
+    setTimeout(processNext, 1000);
   });
 }
 processNext();
