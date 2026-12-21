@@ -382,10 +382,10 @@
         {
           "id": "IBL_CAPTURE_SLOT",
           "name": "抓取槽位（账号）",
-          "val": "auto",
+          "val": "1",
           "type": "select",
-          "items": ["auto", "1", "2", "3"],
-          "desc": "auto：按 membertoken 相等 -> 空槽 -> 最旧兜底；membertoken 不透明，无法真正区分账号。1/2/3 为强制指定。"
+          "items": ["1", "2", "3"],
+          "desc": "手动指定本次抓取写入的账号槽位，默认 1，抓到的凭证会覆盖该槽位。membertoken 不透明，脚本无法自动识别账号，抓取其它账号前请先在这里切换槽位。"
         },
         {
           "id": "IBL_AccountCount",
@@ -405,21 +405,21 @@
         },
         {
           "id": "IBL_Creds_2",
-          "name": "账号2 凭证（自动/手动）",
+          "name": "账号2 凭证（手动槽位）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号2的凭证 JSON。"
+          "desc": "把「抓取槽位」切到 2 后抓取会覆盖此槽位；也可手动粘贴账号2的凭证 JSON。"
         },
         {
           "id": "IBL_Creds_3",
-          "name": "账号3 凭证（自动/手动）",
+          "name": "账号3 凭证（手动槽位）",
           "val": "",
           "type": "textarea",
           "autoGrow": true,
           "rows": 3,
-          "desc": "自动槽位会按空槽/最旧写入；也可手动粘贴账号3的凭证 JSON。"
+          "desc": "把「抓取槽位」切到 3 后抓取会覆盖此槽位；也可手动粘贴账号3的凭证 JSON。"
         }
       ],
       "author": "@辣堡",
@@ -434,9 +434,9 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/ibailian_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>默认 auto</b>：按 membertoken 相等 -> 空槽 -> 最旧写入；同一 token 覆盖原槽</li>",
-        "<li><b>限制</b>：membertoken 是不透明 token，刷新后无法判断是不是同一账号；三槽全满时可能覆盖最久未用账号</li>",
-        "<li>需要强制指定时把「抓取槽位」改成 1/2/3；账号 2/3 也可手动粘贴凭证 JSON</li>",
+        "<li><b>手动槽位</b>：抓到的凭证只会写入「抓取槽位」指定的账号（1/2/3，默认 1），并覆盖该槽位原凭证</li>",
+        "<li><b>限制</b>：membertoken 是不透明 token，实测无法识别账号，因此不做自动落槽；抓取其它账号前必须先切换槽位</li>",
+        "<li>账号 2/3 也可直接手动粘贴凭证 JSON</li>",
         "</ol>",
         "<h4>激活凭证</h4>",
         "<ol>",
