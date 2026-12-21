@@ -549,10 +549,10 @@
         {
           "id": "ZG_CAPTURE_SLOT",
           "name": "抓取槽位（账号）",
-          "val": "1",
+          "val": "auto",
           "type": "select",
-          "items": ["1", "2", "3"],
-          "desc": "选择把即将抓取的 Token 写入哪个账号槽位。抓取账号2/3前先在这里切换，再打开中庚漫游城小程序的签到页。"
+          "items": ["auto", "1", "2", "3"],
+          "desc": "auto：按 token 里的 memberId 自动匹配账号槽位；1/2/3：强制写入指定槽位。默认 auto，无需手动切换。"
         },
         {
           "id": "ZG_TOKEN_1",
@@ -594,9 +594,9 @@
         "<pre>https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Loon/zhonggeng_signin.plugin</pre>",
         "<h4>多账号使用说明</h4>",
         "<ol>",
-        "<li><b>账号1</b>：默认槽位，打开中庚漫游城小程序签到页自动抓取 Token</li>",
-        "<li><b>账号2/3</b>：先在本页把「抓取槽位」切到对应账号，再打开小程序签到页自动抓取</li>",
-        "<li>切换回账号1只需把「抓取槽位」改回 1</li>",
+        "<li><b>默认 auto</b>：进入哪个账号的签到页，就按 token 里的 memberId 自动匹配槽位；已存在则覆盖，新账号填第一个空槽</li>",
+        "<li><b>槽位全满</b>：覆盖最久未使用的槽位；需要强制指定时把「抓取槽位」改成 1/2/3</li>",
+        "<li>Token 更新通知会显示落到哪个槽位及账号标识，便于确认</li>",
         "</ol>",
         "<h4>激活 Token</h4>",
         "<ol>",

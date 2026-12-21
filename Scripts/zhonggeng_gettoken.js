@@ -8,7 +8,8 @@
  *        body {"currentMemberId":41,"projectId":41,"memberId":141326164}
  *
  * 设计：
- *   - 多账号通过 BoxJS 的「抓取槽位（账号）」（key: ZG_CAPTURE_SLOT，值 1/2/3）选择，互不覆盖。
+ *   - 多账号默认自动匹配：按 JWT 的 jti(memberId) 查找已有槽位，找不到就填空槽，全满覆盖最旧；
+ *     BoxJS 的「抓取槽位」（key: ZG_CAPTURE_SLOT）设为 1/2/3 时仍可强制指定。
  *   - 只拦截签到页的 findMemberSign：该请求同时带 token 头和 memberId/projectId 上下文，
  *     不会命中用户信息等其它接口，避免 requires-body 缓冲整个小程序的 API 请求。
  *   - 读到 token 后同步写入并立即 $done({})，不再额外发校验请求；原请求零等待放行。
@@ -23,11 +24,59 @@ var CURMEMBER_PREFIX = "ZG_CURRENT_MEMBER_ID_";
 var OPENID_PREFIX = "ZG_OPENID_";
 var TARGET_PATH = "/api/user/memberSign/findMemberSign";
 
-function getSlot() {
+function getManualSlot() {
   var s = $persistentStore.read(SLOT_KEY);
-  return s && /^[1-3]$/.test(s) ? parseInt(s, 10) : 1;
+  return s && /^[1-3]$/.test(s) ? parseInt(s, 10) : 0;
 }
 function getToken(slot) { return $persistentStore.read(TOKEN_PREFIX + slot) || ""; }
+
+// 从 JWT 的 jti 取 memberId（中庚 payload: {"iss":"auth0",...,"jti":"141326164"}）
+function identityOf(token) {
+  var p = parseJwt(token);
+  return p && p.jti ? String(p.jti) : "";
+}
+
+// 自动槽位：手动指定 > memberId 匹配 > token 完全相等 > 第一个空槽 > 覆盖最旧
+function resolveSlot(token, memberId) {
+  var manual = getManualSlot();
+  if (manual) return manual;
+
+  var i, t, id;
+  for (i = 1; i <= 3; i++) {
+    t = getToken(i);
+    if (!t) continue;
+    id = $persistentStore.read(MEMBER_PREFIX + i) || identityOf(t);
+    if (memberId && id && String(id) === String(memberId)) return i;
+  }
+
+  for (i = 1; i <= 3; i++) {
+    if (getToken(i) === token) return i;
+  }
+
+  for (i = 1; i <= 3; i++) {
+    if (!getToken(i)) return i;
+  }
+
+  var oldest = 1;
+  var oldestTs = Infinity;
+  for (i = 1; i <= 3; i++) {
+    var ts = Number($persistentStore.read("ZG_SLOT_SEEN_" + i)) || 0;
+    if (ts < oldestTs) {
+      oldestTs = ts;
+      oldest = i;
+    }
+  }
+  return oldest;
+}
+
+function labelOf(payload, body, memberId) {
+  var phone = (payload && (payload.mobile || payload.phone)) || body.mobile || body.phone || "";
+  if (phone && String(phone).length >= 4) return "尾号" + String(phone).slice(-4);
+  var nick = (payload && (payload.nickName || payload.nickname || payload.name)) ||
+    body.nickName || body.nickname || body.memberName || "";
+  if (nick) return String(nick);
+  return memberId ? ("memberId=" + memberId) : "未识别";
+}
 
 function mask(t) {
   if (!t) return "(空)";
@@ -113,34 +162,31 @@ function main() {
     try { body = JSON.parse($request.body) || {}; } catch (e) {}
   }
 
-  var memberId = "";
-  if (payload && payload.jti) memberId = String(payload.jti);
-  else if (payload && payload.memberId) memberId = String(payload.memberId);
-  else if (body.memberId != null) memberId = String(body.memberId);
-
-  if (!memberId) {
-    console.log("[中庚抓取] 未能解析出 memberId，忽略");
-    $done({});
-    return;
-  }
+  var memberId = identityOf(token);
+  if (!memberId && payload && payload.memberId) memberId = String(payload.memberId);
+  if (!memberId && body.memberId != null) memberId = String(body.memberId);
 
   var projectId = body.projectId != null ? String(body.projectId) : "41";
   var currentMemberId = body.currentMemberId != null ? String(body.currentMemberId) : "41";
-  var slot = getSlot();
+  var slot = resolveSlot(token, memberId);
   var oldToken = getToken(slot);
+  var label = labelOf(payload, body, memberId);
 
   // 先落库，再立即放行原请求：不做二次校验请求，避免挂起小程序
   $persistentStore.write(token, TOKEN_PREFIX + slot);
-  $persistentStore.write(memberId, MEMBER_PREFIX + slot);
+  if (memberId) $persistentStore.write(memberId, MEMBER_PREFIX + slot);
+  else $persistentStore.write("", MEMBER_PREFIX + slot);
   $persistentStore.write(projectId, PROJECT_PREFIX + slot);
   $persistentStore.write(currentMemberId, CURMEMBER_PREFIX + slot);
   if (body.openid) $persistentStore.write(String(body.openid), OPENID_PREFIX + slot);
+  $persistentStore.write(String(Date.now()), "ZG_SLOT_SEEN_" + slot);
 
   if (oldToken === token) {
-    console.log("[中庚] 账号" + slot + " token 未变化（memberId=" + memberId + "）");
+    console.log("[中庚] 账号" + slot + " token 未变化（" + label + "）");
   } else {
-    console.log("[中庚] 账号" + slot + " token 已更新（memberId=" + memberId + "）");
-    $notification.post("中庚漫游城 账号" + slot, "Token 已更新", "会员ID " + memberId + "，可运行签到");
+    console.log("[中庚] 账号" + slot + " token 已更新（" + label + "）");
+    var tail = memberId ? "，可运行签到" : "；未识别 memberId，签到可能无法运行";
+    $notification.post("中庚漫游城 账号" + slot, "Token 已更新", label + "，已写入槽位 " + slot + tail);
   }
 
   $done({});
