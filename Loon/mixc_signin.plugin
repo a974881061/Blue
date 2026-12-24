@@ -1,0 +1,18 @@
+#!name=一点万象签到
+#!desc=App「一点万象（万象星）」每日自动签到领积分；签到参数自动抓取，只在请求阶段同步落库并原样放行，脚本内不发二次请求
+#!author=辣堡
+#!homepage=https://github.com/a974881061/Blue
+
+[Script]
+# 参数抓取：只命中万象网关本身，且必须同时满足 platform=h5 / token / deviceParams / mallNo 才落库
+# 凭证在请求体而不是请求头，因此必须 requires-body=true，无法退化成 requires-body=false 读请求头
+http-request ^https:\/\/app\.mixcapp\.com\/mixc\/gateway(\?.*)?$ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mixc_gettoken.js, tag=一点万象参数抓取, requires-body=true, timeout=10, enabled=true
+
+# 每日签到（每天 00:01，与 QX 原脚本一致）
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/mixc_signin.js, tag=一点万象签到, enabled=true, timeout=60
+
+[Rule]
+DOMAIN,app.mixcapp.com,DIRECT
+
+[MITM]
+hostname = app.mixcapp.com
