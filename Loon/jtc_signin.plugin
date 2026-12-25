@@ -1,0 +1,27 @@
+#!name=捷停车签到
+#!desc=微信小程序「捷停车」每日自动签到，并完成「浏览找优惠」「浏览车位优选」任务领停车币（可选看视频，默认关闭）。登录态由 get_openid_by_code 响应自动抓取，多账号按 userId 自动匹配槽位，只在变化时提示。
+#!author=辣堡
+#!homepage=https://github.com/a974881061/Blue
+#!icon=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/icons/jtc.png
+#!argument.capture.title=抓包开关
+#!argument.capture.desc=开启后打开捷停车小程序才会自动保存登录态；所有账号都抓完后可关掉
+#!argument.capture.type=boolean
+#!argument.capture.default=true
+#!argument.doBrowse.title=浏览任务
+#!argument.doBrowse.desc=是否执行「浏览找优惠」与「浏览车位优选」（true 开启，false 关闭）
+#!argument.doBrowse.type=boolean
+#!argument.doBrowse.default=true
+#!argument.videoMax.title=每日看视频次数
+#!argument.videoMax.desc=0 为关闭；官方脚本提示看视频有封号风险，建议保持 0
+#!argument.videoMax.default=0
+
+[Script]
+# 登录态抓取：只挂登录接口，从响应体里取 token/userId/openId；不打二次请求，响应原样放行
+# 凭证只在响应体、请求头里没有，因此必须 requires-body=true（全插件只有这一次响应被缓冲）
+http-response ^https?:\/\/www\.jslife\.com\.cn\/wxhttp\/weixin\/xcx\/get_openid_by_code(\?.*)?$ script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/jtc.js, tag=捷停车登录态抓取, requires-body=true, timeout=20, enabled=true
+
+# 每日签到 + 浏览任务（每天 08:32，与脚本内各请求间的随机停顿一起跑完，单次最长 300s）
+cron "32 8 * * *" script-path=https://raw.githubusercontent.com/a974881061/Blue/refs/heads/main/Scripts/jtc.js, tag=捷停车签到, enabled=true, timeout=300
+
+[MITM]
+hostname = www.jslife.com.cn
